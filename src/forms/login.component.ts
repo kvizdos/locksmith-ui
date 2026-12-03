@@ -161,6 +161,14 @@ export class LocksmithLoginComponent extends LitElement {
         case "oauth_email_not_found":
           this.errorMsg = "No account is associated with that email address.";
           break;
+        case "cst":
+          const errDetails = urlParams.get("errd");
+          if (errDetails) {
+            this.errorMsg = errDetails;
+          } else {
+            this.errorMsg = "Something went wrong.";
+          }
+          break;
       }
     }
   }
